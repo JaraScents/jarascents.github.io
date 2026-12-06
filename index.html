@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Hodiny – Demo | JaraScents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="world-canvas" aria-hidden="true"></canvas>
+
+  <main class="hud-wrapper">
+    <section class="mc-panel" aria-label="Minecraft hodiny">
+      <header class="panel-header">
+        <div class="mc-clock-badge" title="Minecraft Hodiny">
+          <canvas id="mc-clock-icon" width="16" height="16" aria-hidden="true"></canvas>
+        </div>
+        <div class="title-block">
+          <h1>OVERWORLD CLOCK</h1>
+          <p class="subtitle">Demo hodiny &bull; Minecraft styl</p>
+        </div>
+        <div class="phase-pill" id="phase-badge">DEN</div>
+      </header>
+
+      <div class="clock-screen">
+        <div class="digital-time" id="digital-time" aria-live="polite">
+          <span id="hours">00</span><span class="colon" id="colon-1">:</span><span id="minutes">00</span><span class="colon" id="colon-2">:</span><span id="seconds">00</span>
+          <span class="ampm" id="ampm" hidden>AM</span>
+        </div>
+        <p class="date-line" id="date-line">Načítání data…</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span class="stat-label">MC TICKS</span>
+          <span class="stat-value" id="mc-ticks">0 / 24000</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">BIOM</span>
+          <span class="stat-value" id="mc-biome">Plains</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">ČASOVÁ ZÓNA</span>
+          <span class="stat-value" id="timezone-label">Local</span>
+        </div>
+      </div>
+
+      <div class="xp-section" aria-label="Průběh minuty">
+        <div class="xp-header">
+          <span class="xp-caption">SEKUNDY V MINUTĚ</span>
+          <span class="xp-level" id="xp-level">0</span>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="xp-bar-fill"></div>
+          <div class="xp-bar-segments" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <nav class="controls-bar" aria-label="Ovládání dema">
+        <div class="control-group" role="group" aria-label="Denní doba pozadí">
+          <button type="button" class="mc-btn is-active" data-sky="auto">Auto</button>
+          <button type="button" class="mc-btn" data-sky="dawn">Svítání</button>
+          <button type="button" class="mc-btn" data-sky="day">Den</button>
+          <button type="button" class="mc-btn" data-sky="sunset">Západ</button>
+          <button type="button" class="mc-btn" data-sky="night">Noc</button>
+        </div>
+        <div class="control-group" role="group" aria-label="Nastavení hodin">
+          <button type="button" class="mc-btn mc-btn--accent" id="toggle-format">24h</button>
+          <button type="button" class="mc-btn mc-btn--accent" id="toggle-sound" aria-pressed="false">Zvuk: Vyp</button>
+        </div>
+      </nav>
+    </section>
+  </main>
+
+  <script src="js/clock.js" defer></script>
+</body>
+</html>

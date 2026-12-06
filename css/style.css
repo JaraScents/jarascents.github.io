@@ -1,0 +1,403 @@
+:root {
+  --font-pixel: "Silkscreen", "Consolas", "Courier New", monospace;
+  --font-retro: "VT323", "Consolas", "Courier New", monospace;
+
+  --mc-stone: #3a3a3e;
+  --mc-stone-dark: #252529;
+  --mc-stone-light: #5c5c63;
+  --mc-panel-bg: rgba(34, 34, 38, 0.86);
+  --mc-slot-bg: #17171a;
+  --mc-border-dark: #111114;
+  --mc-border-light: #767680;
+  --mc-grass: #63b533;
+  --mc-xp: #80ff20;
+  --mc-xp-dark: #285712;
+  --mc-gold: #ffd24d;
+  --mc-text: #f3f4f6;
+  --mc-muted: #b4b9c4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  background-color: #0d1326;
+  color: var(--mc-text);
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+}
+
+/* Fullscreen pixel-art Minecraft landscape canvas */
+#world-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 0;
+}
+
+.hud-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+/* Classic Minecraft beveled stone panel */
+.mc-panel {
+  width: 100%;
+  max-width: 680px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0 4px,
+      transparent 4px 8px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.04) 0 4px,
+      transparent 4px 8px
+    ),
+    var(--mc-panel-bg);
+  backdrop-filter: blur(4px);
+  border: 4px solid var(--mc-border-dark);
+  box-shadow:
+    inset 4px 4px 0 var(--mc-border-light),
+    inset -4px -4px 0 var(--mc-stone-dark),
+    0 16px 40px rgba(0, 0, 0, 0.55);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.mc-clock-badge {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  background-color: #2b2b30;
+  border: 3px solid var(--mc-border-dark);
+  box-shadow:
+    inset 3px 3px 0 #19191d,
+    inset -3px -3px 0 #55555e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#mc-clock-icon {
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.title-block {
+  flex: 1;
+  min-width: 180px;
+}
+
+.title-block h1 {
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #141418;
+}
+
+.subtitle {
+  margin-top: 0.2rem;
+  font-family: var(--font-retro);
+  font-size: 1.25rem;
+  color: var(--mc-muted);
+  letter-spacing: 0.04em;
+}
+
+.phase-pill {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  background-color: #3f6d24;
+  color: #ecfccb;
+  border: 3px solid var(--mc-border-dark);
+  box-shadow:
+    inset 2px 2px 0 #74bd42,
+    inset -2px -2px 0 #264415;
+  text-shadow: 2px 2px 0 #1b310e;
+}
+
+.phase-pill[data-phase="dawn"] {
+  background-color: #b45309;
+  box-shadow: inset 2px 2px 0 #f59e0b, inset -2px -2px 0 #78350f;
+}
+
+.phase-pill[data-phase="sunset"] {
+  background-color: #9a3412;
+  box-shadow: inset 2px 2px 0 #fb923c, inset -2px -2px 0 #6c1f09;
+}
+
+.phase-pill[data-phase="night"] {
+  background-color: #1e2959;
+  color: #dbeafe;
+  box-shadow: inset 2px 2px 0 #4f67b8, inset -2px -2px 0 #0f1733;
+}
+
+/* Main clock display slot */
+.clock-screen {
+  background-color: var(--mc-slot-bg);
+  border: 4px solid var(--mc-border-dark);
+  box-shadow:
+    inset 4px 4px 0 #0b0b0d,
+    inset -4px -4px 0 #3a3a42;
+  padding: 1.35rem 1rem 1.1rem;
+  text-align: center;
+}
+
+.digital-time {
+  font-size: clamp(2.15rem, 8.2vw, 4.15rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--mc-gold);
+  text-shadow:
+    4px 4px 0 #4b2d00,
+    0 0 18px rgba(255, 210, 77, 0.25);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.04em;
+}
+
+.colon {
+  display: inline-block;
+  transition: opacity 0.12s steps(2);
+}
+
+.colon.is-dim {
+  opacity: 0.28;
+}
+
+.ampm {
+  font-size: clamp(0.85rem, 2.4vw, 1.25rem);
+  color: #fde68a;
+  margin-left: 0.45rem;
+  text-shadow: 2px 2px 0 #4b2d00;
+}
+
+.date-line {
+  margin-top: 0.65rem;
+  font-family: var(--font-retro);
+  font-size: clamp(1.3rem, 3.2vw, 1.65rem);
+  color: #e2e8f0;
+  letter-spacing: 0.05em;
+  text-transform: capitalize;
+  text-shadow: 2px 2px 0 #09090b;
+}
+
+/* Info slots row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.65rem;
+}
+
+.stat-box {
+  background-color: rgba(20, 20, 24, 0.8);
+  border: 3px solid var(--mc-border-dark);
+  box-shadow:
+    inset 2px 2px 0 #0d0d10,
+    inset -2px -2px 0 #474750;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.stat-label {
+  font-size: 0.62rem;
+  color: var(--mc-muted);
+  letter-spacing: 0.07em;
+}
+
+.stat-value {
+  font-family: var(--font-retro);
+  font-size: 1.3rem;
+  color: #f8fafc;
+  letter-spacing: 0.03em;
+}
+
+/* Minecraft Experience Bar (seconds indicator) */
+.xp-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.xp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.xp-caption {
+  font-size: 0.65rem;
+  color: var(--mc-muted);
+  letter-spacing: 0.07em;
+}
+
+.xp-level {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mc-xp);
+  text-shadow:
+    2px 0 0 #0c1a05,
+    -2px 0 0 #0c1a05,
+    0 2px 0 #0c1a05,
+    0 -2px 0 #0c1a05;
+}
+
+.xp-bar-track {
+  position: relative;
+  height: 18px;
+  background-color: #161b12;
+  border: 3px solid #090c08;
+  box-shadow: inset 0 2px 0 #0c100a;
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(180deg, #9dff45 0%, #73e61b 55%, #46a30b 100%);
+  box-shadow: inset 0 -2px 0 #2d6b07;
+  transition: width 0.25s linear;
+}
+
+.xp-bar-segments {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 calc(10% - 2px),
+    rgba(9, 12, 8, 0.55) calc(10% - 2px) 10%
+  );
+}
+
+/* Minecraft stone buttons */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mc-btn {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: #f3f4f6;
+  background-color: #6b6b73;
+  border: 3px solid #141418;
+  padding: 0.5rem 0.72rem;
+  box-shadow:
+    inset 3px 3px 0 #95959e,
+    inset -3px -3px 0 #424249;
+  text-shadow: 2px 2px 0 #252529;
+  transition: transform 0.06s ease, background-color 0.1s ease;
+}
+
+.mc-btn:hover {
+  background-color: #7d89a8;
+  box-shadow:
+    inset 3px 3px 0 #a8b5d6,
+    inset -3px -3px 0 #4d566d;
+}
+
+.mc-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 #424249,
+    inset -2px -2px 0 #95959e;
+}
+
+.mc-btn.is-active {
+  background-color: #4f8a28;
+  color: #f7fee7;
+  box-shadow:
+    inset 3px 3px 0 #80cc47,
+    inset -3px -3px 0 #2f5516;
+  text-shadow: 2px 2px 0 #1d360d;
+}
+
+.mc-btn--accent {
+  background-color: #7c5634;
+  box-shadow:
+    inset 3px 3px 0 #a97b50,
+    inset -3px -3px 0 #4e351e;
+  text-shadow: 2px 2px 0 #332111;
+}
+
+.mc-btn--accent:hover {
+  background-color: #936841;
+  box-shadow:
+    inset 3px 3px 0 #c29264,
+    inset -3px -3px 0 #5b3e24;
+}
+
+.mc-btn--accent[aria-pressed="true"] {
+  background-color: #3f7c27;
+  box-shadow:
+    inset 3px 3px 0 #70be4b,
+    inset -3px -3px 0 #254d16;
+}
+
+@media (max-width: 560px) {
+  .mc-panel {
+    padding: 1.05rem;
+    gap: 0.95rem;
+  }
+
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-group {
+    justify-content: center;
+  }
+}
